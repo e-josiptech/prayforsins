@@ -603,9 +603,16 @@
    than the page. Phones: follows the finger.
    ========================================================== */
 (function () {
+    // ===== BACKGROUND SWITCH =====
+    // false = plain black background (current)
+    // true  = diamond-plate texture lit by the mouse/finger light
+    //         (texture: images/plate-dark.jpg, look: .plate-layer in style.css)
+    var PLATE_ON = false;
+
     var layer = document.createElement("div");
     layer.className = "plate-layer";
     layer.setAttribute("aria-hidden", "true");
+    if (!PLATE_ON) layer.style.display = "none";   // the light still moves, so Mary is still revealed
     document.body.insertBefore(layer, document.body.firstChild);
 
     var PARALLAX = 0.35;               // plate moves at 35% of scroll speed
