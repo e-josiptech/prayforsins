@@ -214,7 +214,7 @@
 (function () {
     var live = document.getElementById("live");
     var player = document.querySelector(".video-wrapper");
-    if (!live || !player) return;
+    if (!live || !player || live.hidden) return;   // live section hidden -> no popup
 
     var GAP = 40;          // space between video and bar
     var MIN_W = 300;       // narrower than this -> bottom-of-screen bar
